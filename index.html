@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise 🎂</title>
+    <style>
+        :root {
+            --bg-color: #fff5f7;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --primary-pink: #ff8fa3;
+            --text-purple: #7d5a5a;
+        }
+
+        body {
+            margin: 0; font-family: 'Segoe UI', sans-serif;
+            background: var(--bg-color);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+            background-image: radial-gradient(circle at 10% 20%, #ffe5ec 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, #f0e6ff 0%, transparent 40%);
+        }
+
+        .container { width: 90%; max-width: 380px; position: relative; }
+
+        .stage {
+            display: none; background: var(--card-bg);
+            padding: 30px 20px; border-radius: 45px;
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.3);
+            border: 8px solid white; text-align: center;
+            animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* الكعكة الاحترافية */
+        .cake-container {
+            background: #fff0f3; border-radius: 30px; padding: 20px;
+            margin-bottom: 20px; box-shadow: inset 5px 5px 15px rgba(0,0,0,0.05);
+        }
+        .cake {
+            position: relative; width: 140px; height: 90px;
+            background: #ffb3c1; margin: 30px auto 0;
+            border-radius: 50px 50px 10px 10px;
+            box-shadow: inset 0 -10px 0 #fb6f92;
+        }
+        .cream {
+            position: absolute; top: -5px; width: 100%; height: 45px;
+            background: #fdf0d5; border-radius: 50px 50px 15px 15px;
+        }
+        .cream::after {
+            content: ''; position: absolute; bottom: -12px; left: 15px;
+            width: 25px; height: 25px; background: #fdf0d5; border-radius: 50%;
+            box-shadow: 40px 5px 0 #fdf0d5, 85px -2px 0 #fdf0d5;
+        }
+        .candle {
+            position: absolute; top: -35px; left: 50%; transform: translateX(-50%);
+            width: 10px; height: 40px; background: #ff8fa3; border-radius: 4px;
+        }
+        .flame {
+            display: none; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            width: 14px; height: 22px; background: #ffb703; border-radius: 50%;
+            box-shadow: 0 0 15px #fb8500; animation: flicker 0.1s infinite alternate;
+        }
+
+        /* الأزرار والرسائل */
+        .btn {
+            background: #ffccd5; color: #c9184a; border: none;
+            padding: 14px 30px; border-radius: 30px; font-weight: bold;
+            cursor: pointer; margin-top: 15px; transition: 0.3s;
+        }
+        .message-box {
+            background: #fff0f3; padding: 20px; border-radius: 25px;
+            text-align: left; line-height: 1.6; max-height: 200px; overflow-y: auto;
+        }
+
+        /* الدبدوب والقلوب */
+        .bear { font-size: 80px; display: inline-block; animation: bounce 2s infinite; }
+        .heart {
+            position: absolute; color: #ff4d6d; animation: shoot 1.5s forwards;
+        }
+        @keyframes shoot { 
+            0% { transform: translate(0,0) scale(0); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(1.5); opacity: 0; }
+        }
+        @keyframes flicker { from { opacity: 0.8; } to { opacity: 1; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .loader-bar { width: 80%; height: 10px; background: #eee; border-radius: 10px; margin: 20px auto; overflow: hidden; }
+        .fill { width: 0%; height: 100%; background: var(--primary-pink); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="stage1" class="stage active">
+        <div style="font-size: 70px;">🐼</div>
+        <h1>A Cutiepie was born today!</h1>
+        <p>Yes, it's YOU! A little surprise awaits...</p>
+        <button class="btn" onclick="nextStage(1)">🎁 Start the surprise</button>
+    </div>
+
+    <div id="stage2" class="stage">
+        <div style="font-size: 50px;">🎂</div>
+        <h1>Loading your birthday surprise...</h1>
+        <div class="loader-bar"><div id="fill" class="fill"></div></div>
+    </div>
+
+    <div id="stage3" class="stage">
+        <div class="cake-container">
+            <div class="cake">
+                <div class="candle"><div id="flame" class="flame"></div></div>
+                <div class="cream"></div>
+            </div>
+        </div>
+        <button id="cakeBtn" class="btn" onclick="lightCandle()">🪄 Decorate</button>
+    </div>
+
+    <div id="stage4" class="stage">
+        <div style="background: #fff0f3; padding: 30px; border-radius: 30px;">
+            <div style="font-size: 50px;">🎈🎈</div>
+            <h1 style="font-family: 'Brush Script MT', cursive; color: #c9184a;">Happy Birthday to you</h1>
+            <div style="font-size: 40px;">🎈</div>
+        </div>
+        <button class="btn" onclick="nextStage(4)">Next →</button>
+    </div>
+
+    <div id="stage5" class="stage">
+        <h3>A Special Message</h3>
+        <div class="message-box">
+            Happy Birthday, Cutiepie! You deserve all the happiness, love, and smiles in the world today and always.<br><br>
+            You have this special way of making everything around you brighter, your smile, your kindness, and the way you make people feel truly cared for.<br><br>
+            You're truly one of a kind, and I just want you to know how special you are. Keep being the amazing person you are.
+        </div>
+        <button class="btn" onclick="nextStage(5)">Next →</button>
+    </div>
+
+    <div id="stage6" class="stage">
+        <h1>One Last Thing...</h1>
+        <div style="font-size: 80px; cursor: pointer;" onclick="nextStage(6)">🎁</div>
+        <p>Tap the gift</p>
+    </div>
+
+    <div id="stage7" class="stage">
+        <div id="bear-area" style="position: relative;">
+            <div class="bear">🧸</div>
+        </div>
+        <h1>Lots of love for you ❤️</h1>
+        <p>Hope you loved your surprise!</p>
+        <button class="btn" onclick="location.reload()">Replay 🔄</button>
+    </div>
+</div>
+
+<script>
+    function nextStage(current) {
+        document.getElementById('stage' + current).classList.remove('active');
+        const next = current + 1;
+        document.getElementById('stage' + next).classList.add('active');
+        if (next === 2) startLoading();
+        if (next === 7) startHearts();
+    }
+
+    function startLoading() {
+        let w = 0;
+        const i = setInterval(() => {
+            if (w >= 100) { clearInterval(i); nextStage(2); }
+            else { w++; document.getElementById('fill').style.width = w + '%'; }
+        }, 30);
+    }
+
+    function lightCandle() {
+        document.getElementById('flame').style.display = 'block';
+        setTimeout(() => nextStage(3), 2000);
+    }
+
+    function startHearts() {
+        const area = document.getElementById('bear-area');
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.innerHTML = "❤️"; h.className = "heart";
+            const x = (Math.random() - 0.5) * 400;
+            const y = (Math.random() - 0.8) * 400;
+            h.style.setProperty('--x', x + 'px'); h.style.setProperty('--y', y + 'px');
+            h.style.left = "45%"; h.style.top = "20%";
+            area.appendChild(h);
+            setTimeout(() => h.remove(), 1500);
+        }, 300);
+    }
+</script>
+</body>
+</html>
+
